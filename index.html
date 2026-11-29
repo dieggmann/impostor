@@ -1,12 +1,13 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>El Juego del Impostor</title>
+  <title>El impostor</title>
   <style>
     /* ==========================================================================
-       VARIABLES Y ESTILOS BASE (DISEÑO PARTY-GAME OSCURO Y MODERNO)
+       VARIABLES Y ESTILOS BASE (DISEÑO MINIMALISTA Y NEUTRO)
        ========================================================================== */
     :root {
       --bg-primary: #0f172a;
@@ -14,16 +15,11 @@
       --bg-tertiary: #334155;
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
-      --accent-primary: #6366f1;
-      --accent-primary-hover: #4f46e5;
-      --accent-secondary: #10b981;
-      --accent-secondary-hover: #059669;
+      --accent-primary: #3b82f6;
+      --accent-primary-hover: #2563eb;
+      --neutral-reveal-bg: linear-gradient(145deg, #1e3a8a 0%, #172554 100%);
+      --neutral-reveal-border: rgba(96, 165, 250, 0.55);
       --danger: #ef4444;
-      --danger-bg: rgba(239, 68, 68, 0.15);
-      --danger-border: rgba(239, 68, 68, 0.4);
-      --safe-bg: rgba(16, 185, 129, 0.15);
-      --safe-border: rgba(16, 185, 129, 0.4);
-      --warning: #f59e0b;
       --border-radius-lg: 24px;
       --border-radius-md: 16px;
       --border-radius-sm: 12px;
@@ -41,9 +37,7 @@
     body {
       font-family: var(--font-family);
       background-color: var(--bg-primary);
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(239, 68, 68, 0.1) 0%, transparent 45%);
+      background-image: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.12) 0%, transparent 55%);
       color: var(--text-primary);
       min-height: 100dvh;
       display: flex;
@@ -55,59 +49,61 @@
       overflow-x: hidden;
     }
 
-    /* Contenedor principal responsivo */
     .app-container {
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
-    /* Cabecera */
-    header {
-      text-align: center;
-      padding: 8px 0;
-    }
-
-    .logo-badge {
-      display: inline-flex;
+    /* Cabecera minimalista */
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
       align-items: center;
-      gap: 8px;
-      background: rgba(99, 102, 241, 0.15);
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      color: #a5b4fc;
-      padding: 6px 14px;
+      width: 100%;
+    }
+
+    .icon-btn-small {
+      background: var(--bg-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-secondary);
+      padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .icon-btn-small:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    header {
+      text-align: center;
+      padding: 4px 0 6px;
     }
 
     h1 {
-      font-size: 1.9rem;
+      font-size: 2.1rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      margin-top: 4px;
+      color: #ffffff;
     }
 
     /* Pantallas */
     .screen {
       display: none;
       flex-direction: column;
-      gap: 18px;
-      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      gap: 16px;
+      animation: fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .screen.active {
@@ -117,7 +113,7 @@
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(10px);
       }
       to {
         opacity: 1;
@@ -130,18 +126,18 @@
       background: var(--bg-secondary);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--border-radius-lg);
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--shadow-card);
     }
 
     .section-label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-secondary);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     /* Controles numéricos (+/-) */
@@ -177,8 +173,8 @@
     }
 
     .btn-circle {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: none;
       background: var(--bg-tertiary);
@@ -203,7 +199,7 @@
     }
 
     .stepper-value {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 800;
       min-width: 28px;
       text-align: center;
@@ -327,7 +323,7 @@
       flex-direction: column;
       gap: 10px;
       margin-top: 12px;
-      max-height: 240px;
+      max-height: 220px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -366,13 +362,13 @@
       border-color: var(--accent-primary);
     }
 
-    /* Botones principales (grandes para pulgar) */
+    /* Botones principales */
     .btn {
       width: 100%;
       padding: 18px 24px;
       border-radius: var(--border-radius-md);
       border: none;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 800;
       font-family: inherit;
       cursor: pointer;
@@ -389,21 +385,15 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent-primary) 0%, #4f46e5 100%);
+      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-primary-hover) 100%);
       color: white;
-      box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.45);
-    }
-
-    .btn-success {
-      background: linear-gradient(135deg, var(--accent-secondary) 0%, #059669 100%);
-      color: white;
-      box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4);
+      box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.4);
     }
 
     .btn-danger {
       background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
       color: white;
-      box-shadow: 0 10px 20px -5px rgba(239, 68, 68, 0.4);
+      box-shadow: 0 10px 20px -5px rgba(239, 68, 68, 0.35);
     }
 
     .btn-secondary {
@@ -418,7 +408,7 @@
     }
 
     /* ==========================================================================
-       PANTALLA DE REPARTO (PASAR EL MÓVIL)
+       PANTALLA DE REPARTO (TARJETA BOTÓN INTERACTIVA Y NEUTRA)
        ========================================================================== */
     .turn-header {
       text-align: center;
@@ -429,7 +419,8 @@
     }
 
     .progress-pill {
-      background: var(--bg-tertiary);
+      background: var(--bg-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       color: var(--text-secondary);
       padding: 4px 12px;
       border-radius: 999px;
@@ -438,159 +429,153 @@
     }
 
     .turn-player-name {
-      font-size: 1.75rem;
+      font-size: 1.85rem;
       font-weight: 800;
       color: #ffffff;
     }
 
-    /* Tarjeta secreta interactiva */
-    .secret-card {
-      min-height: 290px;
+    /* Tarjeta-botón interactiva */
+    .secret-card-btn {
+      width: 100%;
+      min-height: 330px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 28px 22px;
+      padding: 32px 24px;
       border-radius: var(--border-radius-lg);
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s cubic-bezier(0.2, 0, 0, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: var(--shadow-card);
+      outline: none;
     }
 
-    .secret-card.state-hidden {
+    .secret-card-btn:active {
+      transform: scale(0.97);
+    }
+
+    .secret-card-btn:focus-visible {
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.7), var(--shadow-card);
+    }
+
+    /* Estado oculto */
+    .secret-card-btn.state-hidden {
       background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
-      border: 2px dashed rgba(99, 102, 241, 0.45);
+      border: 2px dashed rgba(96, 165, 250, 0.45);
     }
 
-    .secret-card.state-word {
-      background: linear-gradient(145deg, #064e3b 0%, #0f172a 100%);
-      border: 2px solid var(--accent-secondary);
-      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .secret-card.state-impostor {
-      background: linear-gradient(145deg, #7f1d1d 0%, #0f172a 100%);
-      border: 2px solid var(--danger);
-      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Estado revelado (Mismo color azul neutro para todos) */
+    .secret-card-btn.state-revealed {
+      background: var(--neutral-reveal-bg);
+      border: 2px solid var(--neutral-reveal-border);
+      animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
     @keyframes popIn {
-      0% { transform: scale(0.94); opacity: 0.6; }
+      0% { transform: scale(0.96); opacity: 0.75; }
       100% { transform: scale(1); opacity: 1; }
     }
 
     .icon-circle {
-      width: 76px;
-      height: 76px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 18px;
-      background: rgba(99, 102, 241, 0.15);
-      color: #818cf8;
+      margin-bottom: 20px;
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
     }
 
-    .state-word .icon-circle {
-      background: rgba(16, 185, 129, 0.2);
-      color: #34d399;
-    }
-
-    .state-impostor .icon-circle {
-      background: rgba(239, 68, 68, 0.2);
-      color: #f87171;
-    }
-
-    .role-tag {
-      font-size: 0.85rem;
+    .card-action-prompt {
+      font-size: 1.25rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 5px 14px;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+    }
+
+    .card-action-pill {
+      margin-top: 28px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 12px 22px;
       border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .state-word .role-tag {
-      background: var(--safe-bg);
-      color: #34d399;
-      border: 1px solid var(--safe-border);
-    }
-
-    .state-impostor .role-tag {
-      background: var(--danger-bg);
-      color: #f87171;
-      border: 1px solid var(--danger-border);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
     }
 
     .secret-word-display {
-      font-size: 2.35rem;
+      font-size: 2.4rem;
       font-weight: 900;
       letter-spacing: -0.01em;
       color: #ffffff;
-      margin: 6px 0 12px;
+      line-height: 1.15;
       word-break: break-word;
     }
 
     .impostor-title {
-      font-size: 1.9rem;
+      font-size: 2rem;
       font-weight: 900;
-      color: #fca5a5;
-      margin: 4px 0 10px;
+      color: #ffffff;
       line-height: 1.2;
     }
 
     .category-hint-box {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(147, 197, 253, 0.3);
       padding: 8px 16px;
       border-radius: var(--border-radius-sm);
-      font-size: 0.9rem;
-      color: #e2e8f0;
-      margin-top: 6px;
-    }
-
-    .helper-text {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      max-width: 290px;
-    }
-
-    .pass-reminder {
-      text-align: center;
-      font-size: 0.85rem;
-      color: #fbbf24;
+      font-size: 0.95rem;
       font-weight: 600;
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      color: #dbeafe;
+      margin-top: 14px;
     }
 
     /* ==========================================================================
-       PANTALLA DE DEBATE Y RESOLUCIÓN
+       PANTALLA DE RONDA Y RESOLUCIÓN
        ========================================================================== */
+    .round-meta {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .meta-chip {
+      background: var(--bg-primary);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
     .starter-banner {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(16, 185, 129, 0.15) 100%);
-      border: 1px solid rgba(99, 102, 241, 0.35);
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
       border-radius: var(--border-radius-md);
       padding: 18px;
       text-align: center;
-      margin: 12px 0;
+      margin: 10px 0 14px;
     }
 
     .starter-label {
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #a5b4fc;
+      color: #93c5fd;
       font-weight: 700;
     }
 
     .starter-name {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 800;
       color: #ffffff;
       margin-top: 4px;
@@ -615,12 +600,12 @@
     .solution-box {
       display: none;
       background: var(--bg-primary);
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      border: 1px solid rgba(96, 165, 250, 0.4);
       border-radius: var(--border-radius-md);
       padding: 18px;
       text-align: center;
-      margin-top: 12px;
-      animation: popIn 0.3s ease;
+      margin-top: 14px;
+      animation: popIn 0.25s ease;
     }
 
     .solution-box.visible {
@@ -630,18 +615,18 @@
     .solution-impostors {
       font-size: 1.35rem;
       font-weight: 800;
-      color: #f87171;
-      margin: 6px 0 14px;
+      color: #93c5fd;
+      margin: 4px 0 14px;
     }
 
     .solution-word {
       font-size: 1.45rem;
       font-weight: 800;
-      color: #34d399;
+      color: #ffffff;
       margin-top: 4px;
     }
 
-    /* Modal de confirmación personalizado (sin usar window.confirm) */
+    /* Modal de confirmación y reglas */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -673,7 +658,7 @@
     .modal-title {
       font-size: 1.25rem;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .modal-text {
@@ -691,47 +676,18 @@
       padding: 14px;
       font-size: 0.95rem;
     }
-
-    /* Botón de ayuda en esquina */
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-    }
-
-    .icon-btn-small {
-      background: var(--bg-secondary);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-secondary);
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .icon-btn-small:hover {
-      color: var(--text-primary);
-      border-color: rgba(255, 255, 255, 0.25);
-    }
   </style>
 </head>
 <body>
 
   <main class="app-container">
-    <!-- Barra superior con acceso rápido a reglas -->
+    <!-- Barra superior minimalista -->
     <div class="top-bar">
-      <span class="logo-badge">🕵️ Modo Fiesta</span>
-      <button type="button" class="icon-btn-small" id="btnShowRules">❓ Cómo jugar</button>
+      <button type="button" class="icon-btn-small" id="btnShowRules">❓ Reglas</button>
     </div>
 
     <header>
-      <h1>El Juego del Impostor</h1>
-      <p class="subtitle">Pasa el móvil, da tu pista y descubre quién miente</p>
+      <h1>El impostor</h1>
     </header>
 
     <!-- ======================================================================
@@ -746,7 +702,7 @@
           <div class="stepper-row">
             <div class="stepper-info">
               <span class="stepper-title">Jugadores</span>
-              <span class="stepper-desc">Mínimo 3, máximo 20</span>
+              <span class="stepper-desc">De 3 a 20 jugadores</span>
             </div>
             <div class="stepper-controls">
               <button type="button" class="btn-circle" id="btnPlayersMinus" aria-label="Menos jugadores">−</button>
@@ -761,7 +717,7 @@
           <div class="stepper-row">
             <div class="stepper-info">
               <span class="stepper-title">Impostores</span>
-              <span class="stepper-desc" id="impostorLimitDesc">Recomendado: 1</span>
+              <span class="stepper-desc" id="impostorLimitDesc">Máximo 1 con estos jugadores</span>
             </div>
             <div class="stepper-controls">
               <button type="button" class="btn-circle" id="btnImpostorsMinus" aria-label="Menos impostores">−</button>
@@ -781,29 +737,29 @@
 
         <!-- Categoría -->
         <div>
-          <label class="section-label" for="selectCategory">Categoría de palabras</label>
+          <label class="section-label" for="selectCategory">Categoría</label>
           <div class="select-wrapper">
             <select id="selectCategory">
-              <option value="Todas">🎲 Todas las categorías (Mezcla)</option>
-              <option value="Comida">🍕 Comida y Bebida</option>
-              <option value="Lugares">🌍 Lugares y Sitios</option>
-              <option value="Objetos">🎒 Objetos Cotidianos</option>
-              <option value="Animales">🦁 Animales</option>
-              <option value="Profesiones">👩‍⚕️ Profesiones</option>
-              <option value="Deportes y Ocio">⚽ Deportes y Ocio</option>
+              <option value="Todas">Todas las categorías</option>
+              <option value="Lugares">Lugares</option>
+              <option value="Comida">Comida</option>
+              <option value="Objetos">Objetos</option>
+              <option value="Animales">Animales</option>
+              <option value="Profesiones">Profesiones</option>
+              <option value="Ocio y cultura">Ocio y cultura</option>
             </select>
             <span class="select-arrow">▼</span>
           </div>
         </div>
 
-        <!-- Pista de categoría para el impostor -->
+        <!-- Pista de categoría solo para el impostor -->
         <label class="toggle-row" for="toggleHint">
           <div class="stepper-info">
-            <span class="stepper-title">Pista para el impostor</span>
-            <span class="stepper-desc">El impostor verá la categoría de la palabra</span>
+            <span class="stepper-title">Pista de categoría</span>
+            <span class="stepper-desc">Solo la verá el impostor</span>
           </div>
           <div class="switch">
-            <input type="checkbox" id="toggleHint" checked>
+            <input type="checkbox" id="toggleHint">
             <span class="slider"></span>
           </div>
         </label>
@@ -811,66 +767,54 @@
       </div>
 
       <button type="button" class="btn btn-primary" id="btnStartGame">
-        <span>🚀 Empezar partida</span>
+        <span>Empezar partida</span>
       </button>
     </section>
 
     <!-- ======================================================================
-         PANTALLA 2: REPARTO DE ROLES (PASAR EL MÓVIL)
+         PANTALLA 2: REPARTO SECRETO (LA TARJETA ES EL BOTÓN)
          ====================================================================== -->
     <section id="screenPass" class="screen">
       <div class="turn-header">
-        <span class="progress-pill" id="turnProgress">Jugador 1 de 4</span>
+        <span class="progress-pill" id="turnProgress">1 de 4</span>
         <div class="turn-player-name" id="turnPlayerName">Jugador 1</div>
       </div>
 
-      <!-- Tarjeta central (cambia entre oculta y revelada) -->
-      <div id="secretCard" class="secret-card state-hidden">
-        <!-- Vista 1: Oculta -->
+      <!-- Tarjeta interactiva única -->
+      <div id="secretCardBtn" class="secret-card-btn state-hidden" role="button" tabindex="0" aria-live="polite">
+        
+        <!-- Estado 1: Oculto -->
         <div id="viewHidden" style="display: flex; flex-direction: column; align-items: center;">
           <div class="icon-circle">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
             </svg>
           </div>
-          <h2 style="font-size: 1.35rem; margin-bottom: 8px;">¡Solo para tus ojos!</h2>
-          <p class="helper-text">Asegúrate de que nadie más esté mirando la pantalla antes de pulsar.</p>
+          <div class="card-action-prompt">Pulsa para ver tu palabra</div>
         </div>
 
-        <!-- Vista 2: Revelada -->
+        <!-- Estado 2: Revelado (Mismo estilo azul neutro para todos) -->
         <div id="viewRevealed" style="display: none; flex-direction: column; align-items: center; width: 100%;">
-          <div class="icon-circle" id="revealedIcon"></div>
-          <span class="role-tag" id="revealedRoleTag">Tu palabra secreta</span>
           <div id="revealedMainText" class="secret-word-display">PIZZA</div>
-          <div id="revealedCategoryBox" class="category-hint-box">Categoría: Comida</div>
-          <p id="revealedSubtext" class="helper-text" style="margin-top: 12px;"></p>
+          <div id="revealedCategoryBox" class="category-hint-box" style="display: none;">Categoría: Comida</div>
+          <div class="card-action-pill">Pulsa antes de pasar el móvil</div>
         </div>
-      </div>
 
-      <!-- Botonera inferior de acción -->
-      <div id="passActionsContainer">
-        <button type="button" class="btn btn-primary" id="btnRevealWord">
-          <span>👁️ Pulsa para ver tu palabra</span>
-        </button>
-
-        <div id="hideAndNextWrapper" style="display: none; flex-direction: column;">
-          <button type="button" class="btn btn-success" id="btnHideAndNext">
-            <span>🙈 Ocultar y pasar el móvil</span>
-          </button>
-          <p class="pass-reminder">⚠️ Pulsa este botón ANTES de darle el móvil al siguiente</p>
-        </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         PANTALLA 3: JUEGO EN CURSO / DEBATE Y RESOLUCIÓN
+         PANTALLA 3: RONDA EN CURSO Y RESOLUCIÓN
          ====================================================================== -->
     <section id="screenPlay" class="screen">
       <div class="card" style="text-align: center;">
-        <div style="font-size: 2.6rem; margin-bottom: 6px;">🗣️</div>
-        <h2 style="font-size: 1.5rem; font-weight: 800;">¡Todos tienen su palabra!</h2>
-        <p class="subtitle">Ya podéis dejar el móvil en la mesa y empezar la ronda.</p>
+        <div class="round-meta">
+          <span class="meta-chip" id="metaPlayersChip">4 jugadores</span>
+          <span class="meta-chip" id="metaImpostorsChip">1 impostor</span>
+        </div>
+
+        <h2 style="font-size: 1.45rem; font-weight: 800;">¡Empieza la ronda!</h2>
 
         <div class="starter-banner">
           <div class="starter-label">Empieza diciendo pista</div>
@@ -878,31 +822,30 @@
         </div>
 
         <ul class="rules-recap" style="text-align: left;">
-          <li>Por turnos, cada uno dice <strong>una sola palabra</strong> relacionada con la palabra secreta.</li>
-          <li>No digáis algo tan obvio que ayude al impostor, ni tan raro que parezcáis sospechosos.</li>
-          <li>Al terminar, debatir y votar quién es el impostor.</li>
+          <li>Por turnos, cada jugador dice <strong>una sola palabra</strong> relacionada.</li>
+          <li>Tras dar las pistas, debatir y votar quién es el impostor.</li>
         </ul>
 
-        <!-- Caja oculta de solución -->
+        <!-- Caja de solución oculta -->
         <div id="solutionBox" class="solution-box">
-          <span class="section-label" style="margin-bottom: 2px;">El impostor era</span>
+          <span class="section-label" style="margin-bottom: 2px;">Impostor</span>
           <div class="solution-impostors" id="solutionImpostorNames">Jugador 3</div>
-          <span class="section-label" style="margin-bottom: 2px;">La palabra secreta era</span>
+          <span class="section-label" style="margin-bottom: 2px;">Palabra secreta</span>
           <div class="solution-word" id="solutionSecretWord">SUBMARINO</div>
           <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px;" id="solutionCategory">Categoría: Lugares</div>
         </div>
       </div>
 
       <button type="button" class="btn btn-danger" id="btnRevealSolution">
-        <span>🕵️ Revelar impostor y palabra</span>
+        <span>Revelar impostor y palabra</span>
       </button>
 
       <button type="button" class="btn btn-primary" id="btnNewRoundSamePlayers">
-        <span>🔄 Nueva ronda (mismos jugadores)</span>
+        <span>Nueva ronda (mismos jugadores)</span>
       </button>
 
       <button type="button" class="btn btn-outline" id="btnBackToSetup">
-        <span>⚙️ Cambiar jugadores o ajustes</span>
+        <span>Cambiar jugadores o ajustes</span>
       </button>
     </section>
   </main>
@@ -913,62 +856,65 @@
   <div id="modalOverlay" class="modal-overlay" role="dialog" aria-modal="true">
     <div class="modal-card">
       <h3 class="modal-title" id="modalTitle">¿Revelar la solución?</h3>
-      <p class="modal-text" id="modalText">Asegúrate de que ya habéis votado antes de mostrar quién era el impostor.</p>
-      <div class="modal-actions" id="modalActions">
-        <button type="button" class="btn btn-secondary" id="btnModalCancel">Cancelar</button>
-        <button type="button" class="btn btn-danger" id="btnModalConfirm">Sí, revelar</button>
-      </div>
+      <div class="modal-text" id="modalText">Asegúrate de que ya habéis votado antes de mostrar quién era el impostor.</div>
+      <div class="modal-actions" id="modalActions"></div>
     </div>
   </div>
 
   <script>
     /**
      * ==========================================================================
-     * BANCO DE PALABRAS POR CATEGORÍA (AMPLIO Y VARIADO EN ESPAÑOL)
+     * BANCO DE PALABRAS POR CATEGORÍA (EN ESPAÑOL)
      * ==========================================================================
      */
     const WORD_DATABASE = {
-      "Comida": [
-        "Pizza", "Sushi", "Paella", "Hamburguesa", "Tortilla de patatas",
-        "Helado", "Chocolate", "Croquetas", "Tacos", "Espaguetis",
-        "Churros", "Gazpacho", "Queso", "Palomitas", "Café",
-        "Sandía", "Croissant", "Lasaña", "Jamón serrano", "Aguacate",
-        "Tortitas", "Empanadilla", "Cerveza", "Kebab", "Ramen"
-      ],
       "Lugares": [
         "Playa", "Hospital", "Aeropuerto", "Cine", "Biblioteca",
         "Gimnasio", "Supermercado", "Museo", "Castillo", "Desierto",
         "Estación de tren", "Parque de atracciones", "Cementerio", "Submarino", "Discoteca",
         "Zoológico", "Farmacia", "Cueva", "Rascacielos", "Isla desierta",
-        "Peluquería", "Comisaría", "Circo", "Acuario", "Volcán"
+        "Peluquería", "Comisaría", "Circo", "Acuario", "Volcán",
+        "Estadio", "Hotel", "Universidad", "Gasolinera", "Faro"
+      ],
+      "Comida": [
+        "Pizza", "Sushi", "Paella", "Hamburguesa", "Tortilla de patatas",
+        "Helado", "Chocolate", "Croquetas", "Tacos", "Espaguetis",
+        "Churros", "Gazpacho", "Queso", "Palomitas", "Café",
+        "Sandía", "Croissant", "Lasaña", "Jamón serrano", "Aguacate",
+        "Tortitas", "Empanadilla", "Cerveza", "Kebab", "Ramen",
+        "Ensalada", "Ceviche", "Tiramisú", "Galletas", "Miel"
       ],
       "Objetos": [
         "Paraguas", "Espejo", "Reloj", "Tijeras", "Almohada",
         "Linterna", "Llave", "Cepillo de dientes", "Sartén", "Gafas de sol",
         "Mochila", "Auriculares", "Extintor", "Brújula", "Escalera",
-        "Velas", "Martillo", "Aspiradora", "Maleta", "Microondas",
-        "Cámara de fotos", "Termómetro", "Candado", "Guitarra", "Telescopio"
+        "Vela", "Martillo", "Aspiradora", "Maleta", "Microondas",
+        "Cámara de fotos", "Termómetro", "Candado", "Guitarra", "Telescopio",
+        "Calculadora", "Moneda", "Pasaporte", "Silla de ruedas", "Altavoz"
       ],
       "Animales": [
         "Pingüino", "Elefante", "Camaleón", "Tiburón", "Murciélago",
         "Jirafa", "Pulpo", "Águila", "Cocodrilo", "Canguro",
         "Flamenco", "Erizo", "Delfín", "Camello", "Búho",
         "Abeja", "Tortuga", "Lobo", "Koala", "Pavo real",
-        "Caballito de mar", "Gorila", "Serpiente", "Oso polar", "Hormiga"
+        "Caballito de mar", "Gorila", "Serpiente", "Oso polar", "Hormiga",
+        "Ballena", "Zorro", "Cebra", "León", "Medusa"
       ],
       "Profesiones": [
         "Bombero", "Astronauta", "Cirujano", "Detective", "Piloto de avión",
         "Chef", "Arqueólogo", "Mago", "Veterinario", "Fotógrafo",
         "Carpintero", "Juez", "Socorrista", "Arquitecto", "Payaso",
         "Mecánico", "Peluquero", "Periodista", "Dentista", "Espía",
-        "Entrenador", "Bibliotecario", "Electricista", "Actor", "Pintor"
+        "Entrenador", "Bibliotecario", "Electricista", "Actor", "Pintor",
+        "Panadero", "Sastre", "Taxista", "Marinero", "Científico"
       ],
-      "Deportes y Ocio": [
+      "Ocio y cultura": [
         "Fútbol", "Ajedrez", "Surf", "Baloncesto", "Tenis",
         "Esquí", "Boxeo", "Videojuegos", "Camping", "Karaoke",
         "Natación", "Bolos", "Ciclismo", "Escalada", "Yoga",
         "Paracaidismo", "Golf", "Póker", "Pesca", "Patinaje sobre hielo",
-        "Concierto", "Teatro", "Paintball", "Maratón", "Billar"
+        "Concierto", "Teatro", "Paintball", "Maratón", "Billar",
+        "Ópera", "Carnaval", "Fotografía", "Senderismo", "Origami"
       ]
     };
 
@@ -982,10 +928,10 @@
       impostorCount: 1,
       playerNames: [],
       selectedCategory: "Todas",
-      giveCategoryHint: true,
+      giveCategoryHint: false,
       usedWords: new Set(),
 
-      // Estado de la ronda activa
+      // Estado de la ronda actual
       currentWord: "",
       currentWordCategory: "",
       impostorIndices: [],
@@ -1019,22 +965,18 @@
       toggleHint: document.getElementById("toggleHint"),
       btnStartGame: document.getElementById("btnStartGame"),
 
-      // Pantalla de reparto
+      // Pantalla de reparto (tarjeta interactiva única)
       turnProgress: document.getElementById("turnProgress"),
       turnPlayerName: document.getElementById("turnPlayerName"),
-      secretCard: document.getElementById("secretCard"),
+      secretCardBtn: document.getElementById("secretCardBtn"),
       viewHidden: document.getElementById("viewHidden"),
       viewRevealed: document.getElementById("viewRevealed"),
-      revealedIcon: document.getElementById("revealedIcon"),
-      revealedRoleTag: document.getElementById("revealedRoleTag"),
       revealedMainText: document.getElementById("revealedMainText"),
       revealedCategoryBox: document.getElementById("revealedCategoryBox"),
-      revealedSubtext: document.getElementById("revealedSubtext"),
-      btnRevealWord: document.getElementById("btnRevealWord"),
-      hideAndNextWrapper: document.getElementById("hideAndNextWrapper"),
-      btnHideAndNext: document.getElementById("btnHideAndNext"),
 
-      // Pantalla de juego
+      // Pantalla de ronda
+      metaPlayersChip: document.getElementById("metaPlayersChip"),
+      metaImpostorsChip: document.getElementById("metaImpostorsChip"),
       startingPlayerName: document.getElementById("startingPlayerName"),
       solutionBox: document.getElementById("solutionBox"),
       solutionImpostorNames: document.getElementById("solutionImpostorNames"),
@@ -1054,7 +996,7 @@
 
     /**
      * ==========================================================================
-     * INICIALIZACIÓN Y GESTIÓN DE CONFIGURACIÓN
+     * INICIALIZACIÓN Y CONFIGURACIÓN
      * ==========================================================================
      */
     function init() {
@@ -1063,7 +1005,6 @@
       bindEvents();
     }
 
-    // Mantiene el array de nombres sincronizado con playerCount
     function syncPlayerNamesArray() {
       while (state.playerNames.length < state.playerCount) {
         state.playerNames.push(`Jugador ${state.playerNames.length + 1}`);
@@ -1073,7 +1014,6 @@
       }
     }
 
-    // Calcula el máximo de impostores permitidos según el número de jugadores
     function getMaxImpostors(players) {
       if (players <= 4) return 1;
       if (players <= 7) return 2;
@@ -1081,12 +1021,13 @@
       return 4;
     }
 
-    // Actualiza la interfaz de la pantalla de configuración
     function renderSetupUI() {
       const maxImp = getMaxImpostors(state.playerCount);
       if (state.impostorCount > maxImp) {
         state.impostorCount = maxImp;
       }
+
+      el.toggleHint.checked = state.giveCategoryHint;
 
       el.valPlayers.textContent = state.playerCount;
       el.btnPlayersMinus.disabled = state.playerCount <= 3;
@@ -1095,14 +1036,13 @@
       el.valImpostors.textContent = state.impostorCount;
       el.btnImpostorsMinus.disabled = state.impostorCount <= 1;
       el.btnImpostorsPlus.disabled = state.impostorCount >= maxImp;
-      el.impostorLimitDesc.textContent = maxImp === 1 
-        ? "Máximo 1 con estos jugadores" 
+      el.impostorLimitDesc.textContent = maxImp === 1
+        ? "Máximo 1 con estos jugadores"
         : `Máximo ${maxImp} impostores`;
 
       renderNameInputs();
     }
 
-    // Genera los inputs para editar nombres de jugadores
     function renderNameInputs() {
       el.namesListContainer.innerHTML = "";
       for (let i = 0; i < state.playerCount; i++) {
@@ -1133,7 +1073,7 @@
 
     /**
      * ==========================================================================
-     * LÓGICA DEL JUEGO: SELECCIÓN DE PALABRA E IMPOSTORES
+     * LÓGICA DEL JUEGO: PALABRAS E IMPOSTORES
      * ==========================================================================
      */
     function pickRandomWordAndCategory() {
@@ -1147,16 +1087,14 @@
           });
         });
       } else {
-        const list = WORD_DATABASE[state.selectedCategory] || WORD_DATABASE["Comida"];
+        const list = WORD_DATABASE[state.selectedCategory] || WORD_DATABASE["Lugares"];
         list.forEach(word => {
           pool.push({ word, category: state.selectedCategory });
         });
       }
 
-      // Filtrar palabras ya usadas en esta sesión
       let available = pool.filter(item => !state.usedWords.has(item.word));
 
-      // Si se agotaron todas las palabras de la categoría, reiniciar historial de esa categoría
       if (available.length === 0) {
         pool.forEach(item => state.usedWords.delete(item.word));
         available = pool;
@@ -1170,7 +1108,6 @@
 
     function assignImpostors() {
       const indices = Array.from({ length: state.playerCount }, (_, i) => i);
-      // Mezcla Fisher-Yates
       for (let i = indices.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [indices[i], indices[j]] = [indices[j], indices[i]];
@@ -1195,7 +1132,7 @@
 
     /**
      * ==========================================================================
-     * GESTIÓN DE PANTALLAS Y REPARTO DE ROLES
+     * GESTIÓN DE PANTALLAS Y TARJETA INTERACTIVA ÚNICA
      * ==========================================================================
      */
     function switchScreen(screenName) {
@@ -1208,21 +1145,24 @@
       const idx = state.currentTurnIndex;
       const playerName = state.playerNames[idx];
 
-      el.turnProgress.textContent = `Turno ${idx + 1} de ${state.playerCount}`;
+      el.turnProgress.textContent = `${idx + 1} de ${state.playerCount}`;
       el.turnPlayerName.textContent = playerName;
 
-      // Restablecer estado oculto
       state.isWordRevealed = false;
-      el.secretCard.className = "secret-card state-hidden";
+      el.secretCardBtn.className = "secret-card-btn state-hidden";
       el.viewHidden.style.display = "flex";
       el.viewRevealed.style.display = "none";
+    }
 
-      el.btnRevealWord.style.display = "flex";
-      el.hideAndNextWrapper.style.display = "none";
+    function handleSecretCardAction() {
+      if (!state.isWordRevealed) {
+        revealCurrentPlayerRole();
+      } else {
+        hideAndAdvanceTurn();
+      }
     }
 
     function revealCurrentPlayerRole() {
-      if (state.isWordRevealed) return;
       state.isWordRevealed = true;
 
       const idx = state.currentTurnIndex;
@@ -1230,60 +1170,30 @@
 
       el.viewHidden.style.display = "none";
       el.viewRevealed.style.display = "flex";
+      el.secretCardBtn.className = "secret-card-btn state-revealed";
 
       if (isImpostor) {
-        el.secretCard.className = "secret-card state-impostor";
-        el.revealedIcon.innerHTML = `
-          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-            <line x1="12" y1="9" x2="12" y2="13"></line>
-            <line x1="12" y1="17" x2="12.01" y2="17"></line>
-          </svg>
-        `;
-        el.revealedRoleTag.textContent = "Rol Secreto";
         el.revealedMainText.className = "impostor-title";
-        el.revealedMainText.textContent = "¡ERES EL IMPOSTOR!";
+        el.revealedMainText.textContent = "ERES EL IMPOSTOR";
 
         if (state.giveCategoryHint) {
           el.revealedCategoryBox.style.display = "block";
-          el.revealedCategoryBox.textContent = `Pista de categoría: ${state.currentWordCategory}`;
+          el.revealedCategoryBox.textContent = `Categoría: ${state.currentWordCategory}`;
         } else {
           el.revealedCategoryBox.style.display = "none";
         }
-
-        el.revealedSubtext.textContent = "No conoces la palabra. Escucha las pistas de los demás y disimula.";
       } else {
-        el.secretCard.className = "secret-card state-word";
-        el.revealedIcon.innerHTML = `
-          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-          </svg>
-        `;
-        el.revealedRoleTag.textContent = "La palabra secreta es";
         el.revealedMainText.className = "secret-word-display";
         el.revealedMainText.textContent = state.currentWord.toUpperCase();
-
-        el.revealedCategoryBox.style.display = "block";
-        el.revealedCategoryBox.textContent = `Categoría: ${state.currentWordCategory}`;
-        el.revealedSubtext.textContent = "Da una pista sutil para demostrar que la sabes sin regalársela al impostor.";
+        // La categoría no se muestra a los jugadores normales
+        el.revealedCategoryBox.style.display = "none";
       }
-
-      // Cambiar botones
-      el.btnRevealWord.style.display = "none";
-      el.hideAndNextWrapper.style.display = "flex";
-
-      // Si es el último jugador, adaptar texto del botón
-      const isLastPlayer = idx === state.playerCount - 1;
-      el.btnHideAndNext.innerHTML = isLastPlayer
-        ? "<span>✅ Ocultar y empezar debate</span>"
-        : "<span>🙈 Ocultar y pasar el móvil</span>";
     }
 
     function hideAndAdvanceTurn() {
-      // Ocultar inmediatamente el contenido antes de cambiar estado
+      // Ocultar de inmediato antes de pasar
       el.viewRevealed.style.display = "none";
-      el.secretCard.className = "secret-card state-hidden";
+      el.secretCardBtn.className = "secret-card-btn state-hidden";
 
       if (state.currentTurnIndex < state.playerCount - 1) {
         state.currentTurnIndex++;
@@ -1296,15 +1206,18 @@
 
     /**
      * ==========================================================================
-     * PANTALLA DE JUEGO / DEBATE Y SOLUCIÓN
+     * PANTALLA DE RONDA Y RESOLUCIÓN
      * ==========================================================================
      */
     function preparePlayScreen() {
-      // Elegir un jugador al azar para romper el hielo
+      el.metaPlayersChip.textContent = `${state.playerCount} jugadores`;
+      el.metaImpostorsChip.textContent = state.impostorCount === 1
+        ? "1 impostor"
+        : `${state.impostorCount} impostores`;
+
       const randomStarterIdx = Math.floor(Math.random() * state.playerCount);
       el.startingPlayerName.textContent = state.playerNames[randomStarterIdx];
 
-      // Preparar datos de la solución (manteniéndola oculta)
       const impostorNames = state.impostorIndices.map(i => state.playerNames[i]);
       el.solutionImpostorNames.textContent = impostorNames.join(" y ");
       el.solutionSecretWord.textContent = state.currentWord.toUpperCase();
@@ -1322,7 +1235,7 @@
 
     /**
      * ==========================================================================
-     * MODALES PERSONALIZADOS (CONFIRMACIÓN Y REGLAS)
+     * MODALES PERSONALIZADOS
      * ==========================================================================
      */
     function openConfirmModal(title, text, confirmText, onConfirm) {
@@ -1345,14 +1258,13 @@
       el.modalTitle.textContent = "Cómo se juega";
       el.modalText.innerHTML = `
         <div style="text-align: left; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem;">
-          <p><strong>1. Reparto:</strong> Pasaos el móvil. Todos verán la misma palabra secreta excepto el <strong>Impostor</strong>.</p>
+          <p><strong>1. Reparto:</strong> Pasaos el móvil. Todos verán la misma palabra excepto el impostor.</p>
           <p><strong>2. Pistas:</strong> Por turnos, cada jugador dice <strong>una sola palabra</strong> relacionada con la palabra secreta.</p>
-          <p><strong>3. Engaño:</strong> El impostor debe fingir que conoce la palabra sin que le pillen.</p>
-          <p><strong>4. Votación:</strong> Tras 1 o 2 rondas de pistas, votad quién creéis que es el impostor.</p>
+          <p><strong>3. Votación:</strong> Tras dar las pistas, debatir y votar quién es el impostor.</p>
         </div>
       `;
       el.modalActions.innerHTML = `
-        <button type="button" class="btn btn-primary" id="dynModalClose">¡Entendido!</button>
+        <button type="button" class="btn btn-primary" id="dynModalClose">Entendido</button>
       `;
       el.modalOverlay.classList.add("open");
       document.getElementById("dynModalClose").onclick = closeModal;
@@ -1368,7 +1280,6 @@
      * ==========================================================================
      */
     function bindEvents() {
-      // Contadores de jugadores
       el.btnPlayersMinus.addEventListener("click", () => {
         if (state.playerCount > 3) {
           state.playerCount--;
@@ -1385,7 +1296,6 @@
         }
       });
 
-      // Contadores de impostores
       el.btnImpostorsMinus.addEventListener("click", () => {
         if (state.impostorCount > 1) {
           state.impostorCount--;
@@ -1401,7 +1311,6 @@
         }
       });
 
-      // Mostrar/ocultar inputs de nombres
       el.btnToggleNames.addEventListener("click", () => {
         const isOpen = el.namesListContainer.classList.toggle("open");
         el.btnToggleNames.innerHTML = isOpen
@@ -1409,18 +1318,21 @@
           : "<span>✏️ Personalizar nombres (opcional)</span>";
       });
 
-      // Empezar partida
       el.btnStartGame.addEventListener("click", startNewRound);
 
-      // Pantalla de reparto
-      el.btnRevealWord.addEventListener("click", revealCurrentPlayerRole);
-      el.btnHideAndNext.addEventListener("click", hideAndAdvanceTurn);
+      // Tarjeta interactiva única (clic/toque y teclado)
+      el.secretCardBtn.addEventListener("click", handleSecretCardAction);
+      el.secretCardBtn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleSecretCardAction();
+        }
+      });
 
-      // Pantalla de juego / debate
       el.btnRevealSolution.addEventListener("click", () => {
         openConfirmModal(
           "¿Revelar la solución?",
-          "Asegúrate de que todo el grupo ya ha votado antes de descubrir al impostor.",
+          "Asegúrate de que ya habéis votado antes de descubrir al impostor.",
           "Sí, mostrar",
           showSolution
         );
@@ -1430,7 +1342,7 @@
         if (!state.solutionShown) {
           openConfirmModal(
             "¿Empezar nueva ronda?",
-            "Aún no habéis revelado quién era el impostor. ¿Seguro que quieres pasar a otra palabra?",
+            "Aún no habéis revelado quién era el impostor. ¿Quieres pasar a otra palabra?",
             "Sí, nueva ronda",
             startNewRound
           );
@@ -1443,15 +1355,14 @@
         switchScreen("setup");
       });
 
-      // Reglas y cierre de modal al tocar fuera
       el.btnShowRules.addEventListener("click", openRulesModal);
       el.modalOverlay.addEventListener("click", (e) => {
         if (e.target === el.modalOverlay) closeModal();
       });
     }
 
-    // Arrancar aplicación
     init();
   </script>
 </body>
 </html>
+```
